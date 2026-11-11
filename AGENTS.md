@@ -12,6 +12,14 @@
 
 另外还有一个执行的方法, 也是比较推荐的, 就是使用 docker 的方式进行构建, 从 ghcr.io 中使用 ci 自动已经构建的镜像, 来构建 apk (目前仅仅准备了用于构建安卓的镜像), 你可以参考 justfile 的 build::android-docker 查看详情.
 
+直接
+
+```shell
+just build::android-docker
+```
+
+即可, 不需要再指定 --debug, 因为会自动构建 release 包和 debug 包.
+
 ## merge
 
 在 merge 上游仓库的时候, 尝试解决项目中的冲突,
