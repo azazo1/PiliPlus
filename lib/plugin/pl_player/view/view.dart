@@ -489,6 +489,24 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         plPlayerController: plPlayerController,
       ),
 
+      /// 下一集或下一分 P
+      BottomControlType.nextEpisode => ComBtn(
+        width: widgetWidth,
+        height: 30,
+        tooltip: '下一集 / 下一分 P',
+        icon: const Icon(
+          Icons.skip_next,
+          size: 22,
+          color: Colors.white,
+        ),
+        onTap: () {
+          feedBack();
+          if (!introController.nextPlay()) {
+            SmartDialog.showToast('已经是最后一集了');
+          }
+        },
+      ),
+
       /// 上一帧
       BottomControlType.preFrame => ComBtn(
         width: widgetWidth,
@@ -1063,7 +1081,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         height: 30,
         tooltip: '跳过 OP/ED ${plPlayerController.skipOpEdDuration.inSeconds}秒',
         icon: const Icon(
-          Icons.skip_next,
+          Icons.double_arrow,
           size: 22,
           color: Colors.white,
         ),
@@ -1081,6 +1099,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     List<BottomControlType> userSpecifyItemLeft = [
       .playOrPause,
       .time,
+      .nextEpisode,
       .preFrame,
       .nextFrame,
       .fastBackward,

@@ -1,5 +1,6 @@
 enum BottomControlType {
   playOrPause,
+  nextEpisode,
   preFrame,
   nextFrame,
   fastBackward,
