@@ -179,6 +179,7 @@ abstract final class SettingBoxKey {
       uiScale = 'uiScale';
 
   static const String subtitlePreferenceV2 = 'subtitlePreferenceV2',
+      subtitleDurationThreshold = 'subtitleDurationThreshold',
       enableDragSubtitle = 'enableDragSubtitle',
       subtitlePaddingH = 'subtitlePaddingH',
       subtitlePaddingB = 'subtitlePaddingB',

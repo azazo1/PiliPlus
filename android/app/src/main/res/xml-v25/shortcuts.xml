@@ -17,4 +17,13 @@
             android:action="com.azazo1.piliplus.SHORTCUT"
             android:data="bilibili://download" />
     </shortcut>
+    <shortcut
+        android:icon="@drawable/ic_shortcut_scan"
+        android:shortcutId="scan"
+        android:shortcutLongLabel="@string/scan"
+        android:shortcutShortLabel="@string/scan">
+        <intent
+            android:action="com.azazo1.piliplus.SHORTCUT"
+            android:data="bilibili://scan" />
+    </shortcut>
 </shortcuts>

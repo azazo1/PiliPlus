@@ -220,6 +220,11 @@ abstract final class Pref {
         defaultValue: SubtitlePrefType.off.index,
       )];
 
+  static int get subtitleDurationThreshold => _setting.get(
+    SettingBoxKey.subtitleDurationThreshold,
+    defaultValue: 10800,
+  );
+
   static bool get useRelativeSlide =>
       _setting.get(SettingBoxKey.useRelativeSlide, defaultValue: false);
 

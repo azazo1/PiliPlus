@@ -1297,12 +1297,41 @@ class VideoDetailController extends GetxController
     }
   }
 
+  Future<int> _getSubtitleVideoDurationMs() async {
+    if (!isUgc) return data.timeLength ?? 0;
+
+    VideoDetailData? detail;
+    if (Get.isRegistered<UgcIntroController>(tag: heroTag)) {
+      detail = Get.find<UgcIntroController>(tag: heroTag).videoDetail.value;
+    }
+    // 简介和播放信息并行加载, 总时长不能回退到当前分 P 的时长.
+    if (detail?.bvid != bvid) {
+      final result = await VideoHttp.videoIntro(bvid: bvid);
+      detail = result.dataOrNull;
+    }
+    final pages = detail?.pages;
+    if (pages != null &&
+        pages.isNotEmpty &&
+        pages.every((page) => page.duration != null)) {
+      return pages.fold<int>(0, (total, page) => total + page.duration!) * 1000;
+    }
+    return (detail?.duration ?? 0) * 1000;
+  }
+
   Future<void> _setSubtitle(List<Subtitle> sub) async {
+    final requestBvid = bvid;
+    final requestCid = cid.value;
+    final initialIndex = vttSubtitlesIndex.value;
     subtitles.value = sub;
     final idx = switch (Pref.subtitlePreferenceV2) {
       .off => 0,
       .on => 1,
       .withoutAi => sub.first.lan.startsWith('ai') ? 0 : 1,
+      .longVideo =>
+        (await _getSubtitleVideoDurationMs()) >
+                Pref.subtitleDurationThreshold * 1000
+            ? 1
+            : 0,
       .auto =>
         !sub.first.lan.startsWith('ai') ||
                 (PlatformUtils.isMobile &&
@@ -1310,6 +1339,12 @@ class VideoDetailController extends GetxController
             ? 1
             : 0,
     };
+    if (isClosed ||
+        bvid != requestBvid ||
+        cid.value != requestCid ||
+        vttSubtitlesIndex.value != initialIndex) {
+      return;
+    }
     await setSubtitle(idx);
   }
 

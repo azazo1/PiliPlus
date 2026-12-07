@@ -113,6 +113,7 @@
 
                 <data android:scheme="bilibili" />
                 <data android:host="download" />
+                <data android:host="scan" />
                 <data android:host="forward" />
                 <data
                     android:host="comment"

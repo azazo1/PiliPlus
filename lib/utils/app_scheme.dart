@@ -466,6 +466,9 @@ abstract final class PiliScheme {
           case 'download':
             Get.toNamed('/download');
             return true;
+          case 'scan':
+            Get.toNamed('/qrScan');
+            return true;
           default:
             if (!selfHandle) {
               // if (kDebugMode) debugPrint('$uri');

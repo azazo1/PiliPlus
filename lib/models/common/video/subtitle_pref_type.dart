@@ -3,6 +3,7 @@ enum SubtitlePrefType {
   on('优先选择非自动生成(ai)字幕'),
   withoutAi('跳过自动生成(ai)字幕，选择第一个可用字幕'),
   auto('静音时等同第二项，非静音时等同第三项'),
+  longVideo('仅同一视频所有分 P 总时长超过阈值时启用, 优先非 AI 字幕'),
   ;
 
   final String desc;

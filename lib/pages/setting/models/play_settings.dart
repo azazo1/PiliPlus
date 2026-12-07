@@ -149,6 +149,14 @@ List<SettingsModel> get playSettings => [
     getSubtitle: () => '当前选择偏好：${Pref.subtitlePreferenceV2.desc}',
     onTap: _showSubtitleDialog,
   ),
+  getVideoFilterSelectModel(
+    title: '按所有分 P 总时长启用字幕的阈值',
+    suffix: 's',
+    key: SettingBoxKey.subtitleDurationThreshold,
+    values: [1800, 3600, 7200, 10800],
+    defaultValue: 10800,
+    isFilter: false,
+  ),
   if (PlatformUtils.isDesktop)
     SwitchModel(
       title: '最小化时暂停/还原时播放',
