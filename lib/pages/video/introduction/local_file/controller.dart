@@ -74,6 +74,9 @@ class LocalFileIntroController extends CommonIntroController {
   double get _offset => index.value * localFileItemExtent + 7 - 35;
 
   @override
+  bool get hasNextEpisode => index.value >= 0 && index.value + 1 < list.length;
+
+  @override
   bool nextPlay() {
     final next = nextLocalVideoIndex(
       index.value,

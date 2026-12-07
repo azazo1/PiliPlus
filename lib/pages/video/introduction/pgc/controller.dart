@@ -16,6 +16,7 @@ import 'package:PiliPlus/models_new/video/video_detail/episode.dart'
     hide EpisodeItem;
 import 'package:PiliPlus/models_new/video/video_detail/stat_detail.dart';
 import 'package:PiliPlus/pages/common/common_intro_controller.dart';
+import 'package:PiliPlus/pages/common/episode_navigation.dart';
 import 'package:PiliPlus/pages/dynamics_repost/view.dart';
 import 'package:PiliPlus/pages/video/reply/controller.dart';
 import 'package:PiliPlus/plugin/pl_player/models/play_repeat.dart';
@@ -351,6 +352,12 @@ class PgcIntroController extends CommonIntroController {
     onChangeEpisode(episodes[prevIndex]);
     return true;
   }
+
+  @override
+  bool get hasNextEpisode => hasFollowingEpisode(
+    pgcItem.episodes?.map((episode) => episode.cid) ?? const <int?>[],
+    videoDetailCtr.cid.value,
+  );
 
   /// 列表循环或者顺序播放时，自动播放下一个；自动连播时，播放相关视频
   @override

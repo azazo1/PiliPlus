@@ -23,6 +23,7 @@ import 'package:PiliPlus/models_new/video/video_detail/staff.dart';
 import 'package:PiliPlus/models_new/video/video_detail/stat_detail.dart';
 import 'package:PiliPlus/models_new/video/video_detail/ugc_season.dart';
 import 'package:PiliPlus/pages/common/common_intro_controller.dart';
+import 'package:PiliPlus/pages/common/episode_navigation.dart';
 import 'package:PiliPlus/pages/dynamics_repost/view.dart';
 import 'package:PiliPlus/pages/video/related/controller.dart';
 import 'package:PiliPlus/pages/video/reply/controller.dart';
@@ -616,6 +617,28 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
     } else {
       return false;
     }
+  }
+
+  @override
+  bool get hasNextEpisode {
+    final detail = videoDetail.value;
+    final currentCid = cid.value;
+    final pages = detail.pages;
+    var parentCid = currentCid;
+    if (pages != null && pages.length > 1) {
+      if (!pages.any((page) => page.cid == currentCid)) return false;
+      if (hasFollowingEpisode(pages.map((page) => page.cid), currentCid)) {
+        return true;
+      }
+      parentCid = (detail.isPageReversed ? pages.last : pages.first).cid ??
+          currentCid;
+    }
+    final Iterable<BaseEpisodeItem> episodes = videoDetailCtr.isPlayAll
+        ? videoDetailCtr.mediaList
+        : detail.ugcSeason?.sections?.expand(
+            (section) => section.episodes ?? <EpisodeItem>[],
+          ) ?? <BaseEpisodeItem>[];
+    return hasFollowingEpisode(episodes.map((episode) => episode.cid), parentCid);
   }
 
   /// 列表循环或者顺序播放时，自动播放下一个

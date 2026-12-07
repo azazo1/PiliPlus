@@ -490,21 +490,26 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
       ),
 
       /// 下一集或下一分 P
-      BottomControlType.nextEpisode => ComBtn(
-        width: widgetWidth,
-        height: 30,
-        tooltip: '下一集 / 下一分 P',
-        icon: const Icon(
-          Icons.skip_next,
-          size: 22,
-          color: Colors.white,
-        ),
-        onTap: () {
-          feedBack();
-          if (!introController.nextPlay()) {
-            SmartDialog.showToast('已经是最后一集了');
-          }
-        },
+      BottomControlType.nextEpisode => Obx(
+        () => introController.hasNextEpisode
+            ? ComBtn(
+                width: widgetWidth,
+                height: 30,
+                tooltip: '下一集 / 下一分 P',
+                icon: const Icon(
+                  Icons.skip_next,
+                  size: 22,
+                  color: Colors.white,
+                ),
+                onTap: () {
+                  if (!introController.hasNextEpisode) return;
+                  feedBack();
+                  if (!introController.nextPlay()) {
+                    SmartDialog.showToast('已经是最后一集了');
+                  }
+                },
+              )
+            : const SizedBox.shrink(),
       ),
 
       /// 上一帧
